@@ -4,6 +4,10 @@ dist/
 dist-ssr/
 *.local
 functions/lib/
+worker/dist/
+.wrangler/
+.dev.vars
+.dev.vars.*
 *.tsbuildinfo
 
 # Secrets, keys & service accounts (HARD SECURITY RULE 1)

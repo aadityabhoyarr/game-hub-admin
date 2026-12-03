@@ -1,0 +1,9 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "game-hub-ingest",
+  "main": "src/index.ts",
+  "compatibility_date": "2025-12-01",
+  "vars": {
+    "FIREBASE_PROJECT_ID": "mahjong-tile-match-3a1ef"
+  }
+}

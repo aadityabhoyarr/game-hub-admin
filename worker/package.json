@@ -1,0 +1,19 @@
+{
+  "name": "game-hub-admin-worker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Free-tier Cloudflare Worker telemetry ingest and admin delete endpoint for Game Hub Admin",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "lint": "tsc --noEmit",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "5.20261201.1",
+    "typescript": "5.9.3",
+    "vitest": "5.1.2",
+    "wrangler": "4.170.0"
+  }
+}
