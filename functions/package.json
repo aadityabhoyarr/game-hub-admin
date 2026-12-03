@@ -1,0 +1,28 @@
+{
+  "name": "game-hub-admin-functions",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "lint": "tsc --noEmit",
+    "build": "tsc",
+    "serve": "npm run build && firebase emulators:start --only functions,firestore",
+    "shell": "npm run build && firebase functions:shell",
+    "deploy": "firebase deploy --only functions",
+    "test": "vitest run"
+  },
+  "engines": {
+    "node": "22"
+  },
+  "main": "lib/index.js",
+  "dependencies": {
+    "firebase-admin": "14.5.1",
+    "firebase-functions": "7.4.0",
+    "geoip-lite": "2.0.3"
+  },
+  "devDependencies": {
+    "@types/geoip-lite": "1.4.4",
+    "@types/node": "22.20.7",
+    "typescript": "5.9.3",
+    "vitest": "5.1.2"
+  }
+}
