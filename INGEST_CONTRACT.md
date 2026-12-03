@@ -1,6 +1,10 @@
 # Game Hub Admin — Telemetry Ingest Contract (`v1`)
 
-All telemetry enters Firestore strictly through the Firebase Functions v2 callable **`ingest`** (`region: asia-south1`, project `mahjong-tile-match-3a1ef`). Clients never write directly to `players`, `events`, `presence`, or `daily`.
+All telemetry enters Firestore through the backend **`ingest`** endpoint — either:
+* **Free Spark Plan (Default / Active):** Cloudflare Worker (`worker/`, `$0` free tier, no billing card required), deployed to `https://game-hub-ingest.<subdomain>.workers.dev/ingest`, or
+* **Blaze Plan (Optional):** Firebase Functions v2 callable `ingest` (`region: asia-south1`, project `mahjong-tile-match-3a1ef`).
+
+Both endpoints accept identical Firebase Callable JSON (`{ "data": ... }`) or plain JSON payloads with `Authorization: Bearer <FirebaseAnonymousIdToken>`. Clients never write directly to `players`, `events`, `presence`, or `daily`.
 
 ---
 

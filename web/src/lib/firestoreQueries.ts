@@ -18,7 +18,7 @@ import {
 } from "firebase/firestore";
 import { httpsCallable } from "firebase/functions";
 import { subDays, format } from "date-fns";
-import { db, functions } from "./firebase";
+import { auth, db, functions, workerBaseUrl } from "./firebase";
 import { toDate } from "./format";
 import {
   DailyAggregateDoc,
@@ -493,6 +493,26 @@ export async function fetchMapPlayers(gameIds: string[], days: number = 30): Pro
 }
 
 export async function deletePlayerAccount(gameId: string, playerId: string): Promise<{ deletedDocs: number }> {
+  if (workerBaseUrl) {
+    const user = auth?.currentUser;
+    if (!user) throw new Error("Not signed in as admin.");
+    const token = await user.getIdToken();
+    const res = await fetch(`${workerBaseUrl}/deletePlayer`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify({ gameId, playerId }),
+    });
+
+    const data = (await res.json().catch(() => ({}))) as { deletedDocs?: number; message?: string; error?: string };
+    if (!res.ok) {
+      throw new Error(data.message || data.error || `Worker deletePlayer failed (${res.status}).`);
+    }
+    return { deletedDocs: Number(data.deletedDocs ?? 0) };
+  }
+
   if (!functions) throw new Error("Firebase Functions not initialized.");
   const fn = httpsCallable<{ gameId: string; playerId: string }, { deletedDocs: number }>(functions, "deletePlayer");
   const res = await fn({ gameId, playerId });

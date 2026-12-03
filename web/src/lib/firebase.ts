@@ -13,6 +13,8 @@ const firebaseConfig = {
   measurementId: import.meta.env.VITE_FIREBASE_MEASUREMENT_ID ?? undefined,
 };
 
+export const workerBaseUrl = (import.meta.env.VITE_WORKER_URL ?? "").trim().replace(/\/+$/, "");
+
 export const isFirebaseConfigured = Boolean(
   firebaseConfig.apiKey && firebaseConfig.authDomain && firebaseConfig.projectId && firebaseConfig.appId
 );
