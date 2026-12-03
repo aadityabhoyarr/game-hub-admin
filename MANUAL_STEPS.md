@@ -38,13 +38,13 @@ Complete these operator steps **in exact order**. Never commit secrets, service-
 1. In GitHub, go to **Settings → Developer settings → OAuth Apps → New OAuth App**.
 2. Fill in:
    * **Application name:** `Game Hub Admin`
-   * **Homepage URL:** `https://<YOUR_GITHUB_USERNAME>.github.io/game-hub-admin/`
+   * **Homepage URL:** `https://aadityabhoyarr.github.io/game-hub-admin/`
    * **Authorization callback URL:** `https://mahjong-tile-match-3a1ef.firebaseapp.com/__/auth/handler`
 3. Click **Register application**, copy the **Client ID**, click **Generate a new client secret**, and copy the **Client secret**.
 4. Paste both **ONLY into the Firebase Console → Authentication → Sign-in method → GitHub** fields, then click **Save**. Never save the Client secret into any file in the repo.
 5. In Firebase Console → **Authentication → Settings → Authorized domains**, click **Add domain** and add:
    ```text
-   <YOUR_GITHUB_USERNAME>.github.io
+   aadityabhoyarr.github.io
    ```
 
 ---
@@ -61,7 +61,7 @@ firebase deploy --only functions,firestore
 ---
 
 ## 6. Sign In Once & Grant Yourself `admin: true`
-1. Open your GitHub Pages dashboard (`https://<YOUR_GITHUB_USERNAME>.github.io/game-hub-admin/`) — or local dev (`npm run dev`) — and click **Sign in with GitHub**.
+1. Open your GitHub Pages dashboard (`https://aadityabhoyarr.github.io/game-hub-admin/`) — or local dev (`npm run dev`) — and click **Sign in with GitHub**.
    * You will initially see **`Access denied`** (this is expected before your UID receives the admin claim).
 2. In Firebase Console → **Authentication → Users**, copy your GitHub user's **User UID**.
 3. Ensure Application Default Credentials are active on your machine (using Google Cloud SDK `gcloud auth application-default login`), then run:
