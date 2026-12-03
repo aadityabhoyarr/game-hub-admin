@@ -1,0 +1,4 @@
+title = "Game Hub Admin Gitleaks Config"
+
+[extend]
+useDefault = true

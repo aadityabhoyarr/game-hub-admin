@@ -1,0 +1,20 @@
+{
+  "name": "game-hub-admin-root",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "set-admin": "node scripts/set-admin.mjs",
+    "test:rules": "vitest run tests/rules/firestore.rules.test.ts",
+    "test:rules:emu": "firebase emulators:exec --only firestore \"npx vitest run tests/rules/firestore.rules.test.ts\""
+  },
+  "dependencies": {
+    "firebase-admin": "14.5.1"
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "6.0.0",
+    "firebase": "13.4.0",
+    "typescript": "5.9.3",
+    "vitest": "5.1.2"
+  }
+}

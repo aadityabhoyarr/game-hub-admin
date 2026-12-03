@@ -1,0 +1,44 @@
+# Dependencies & build artifacts
+node_modules/
+dist/
+dist-ssr/
+*.local
+functions/lib/
+*.tsbuildinfo
+
+# Secrets, keys & service accounts (HARD SECURITY RULE 1)
+*.env
+.env*
+!.env.example
+*serviceAccount*.json
+*service-account*.json
+*-firebase-adminsdk-*.json
+*.pem
+*.p12
+*.key
+*.keystore
+*.jks
+secrets/
+
+# Licensed GeoIP databases (never commit)
+*.mmdb
+GeoLite2*
+GeoIP2*
+
+# Firebase CLI / Emulator caches & logs
+.firebase/
+firebase-debug.log
+firebase-debug.*.log
+firestore-debug.log
+ui-debug.log
+pubsub-debug.log
+database-debug.log
+functions/.runtimeconfig.json
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.log
+.vscode/*
+!.vscode/extensions.json
+.idea/
